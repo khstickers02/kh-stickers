@@ -6,7 +6,7 @@
   <title>K&H Stickers — متجر استيكرات وأقلام الحناء</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#6B8CFF" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./1798830225940.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -52,7 +52,6 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -76,10 +75,10 @@
     .brand img {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 2px solid transparent;
-      background: var(--grad-brand);
+      border: 2px solid #00E5FF;
+      background: var(--surface-2);
     }
 
     .brand-title {
@@ -129,7 +128,6 @@
       cursor: pointer;
     }
 
-    /* Hero Banner */
     .hero {
       margin: 14px 16px 0;
       padding: 20px;
@@ -149,19 +147,9 @@
       pointer-events: none;
     }
 
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Search & Categories */
     .controls {
       padding: 14px 16px 6px;
       display: flex;
@@ -209,7 +197,6 @@
       color: #fff;
     }
 
-    /* Grid */
     .grid {
       padding: 10px 16px;
       display: grid;
@@ -266,12 +253,7 @@
       flex: 1;
     }
 
-    .card-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-      line-height: 1.3;
-    }
-
+    .card-title { font-weight: 700; font-size: 0.92rem; line-height: 1.3; }
     .card-price {
       font-weight: 800;
       font-size: 1rem;
@@ -294,7 +276,6 @@
       cursor: pointer;
     }
 
-    /* Bottom Floating Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 14px;
@@ -313,7 +294,6 @@
       cursor: pointer;
     }
 
-    /* Modals / Drawers */
     .modal {
       position: fixed;
       inset: 0;
@@ -344,7 +324,6 @@
       justify-content: space-between;
       margin-bottom: 14px;
     }
-
     .sheet-head h2 { margin: 0; font-size: 1.1rem; }
 
     .close-btn {
@@ -449,16 +428,16 @@
 
   <header>
     <div class="brand">
-      <img src="./logo.jpg" onerror="this.src='./icons/icon-192.png'" alt="K&H Stickers" />
+      <img src="./1798830225940.jpg" onerror="this.style.display='none'" alt="K&H Stickers" />
       <div>
         <div class="brand-title">K&H Stickers</div>
         <div class="brand-sub">استيكرات وأقلام الحناء</div>
       </div>
     </div>
     <div class="header-actions">
-      <button id="installBtn" class="install-btn">تثبيت</button>
-      <button id="themeBtn" class="icon-btn" title="الوضع الليلي/النهاري">☀️</button>
-      <button id="adminOpenBtn" class="icon-btn" title="لوحة الإدارة">⚙️</button>
+      <button id="installBtn" class="install-btn" type="button">تثبيت</button>
+      <button id="themeBtn" class="icon-btn" type="button" title="الوضع الليلي/النهاري">☀️</button>
+      <button id="adminOpenBtn" class="icon-btn" type="button" title="لوحة الإدارة">⚙️</button>
     </div>
   </header>
 
@@ -472,10 +451,10 @@
       <input id="searchInput" type="search" placeholder="ابحث عن استيكر أو قلم حناء..." />
     </div>
     <div class="tabs" id="categoryTabs">
-      <button class="tab active" data-cat="all">الكل</button>
-      <button class="tab" data-cat="stickers">استيكرات</button>
-      <button class="tab" data-cat="pens">أقلام</button>
-      <button class="tab" data-cat="sets">أطقم</button>
+      <button class="tab active" type="button" data-cat="all">الكل</button>
+      <button class="tab" type="button" data-cat="stickers">استيكرات</button>
+      <button class="tab" type="button" data-cat="pens">أقلام</button>
+      <button class="tab" type="button" data-cat="sets">أطقم</button>
     </div>
   </section>
 
@@ -483,7 +462,7 @@
     <p style="grid-column:1/-1;text-align:center;color:var(--muted);">جاري تحميل المنتجات...</p>
   </main>
 
-  <div class="cart-bar" id="cartBar">
+  <div class="cart-bar" id="cartBar" role="button" tabindex="0">
     <span>🛒 السلة (<span id="cartCount">0</span>)</span>
     <span>الإجمالي: <span id="cartTotal">0</span> ر.س</span>
   </div>
@@ -493,7 +472,7 @@
     <div class="sheet">
       <div class="sheet-head">
         <h2>سلة المشتريات</h2>
-        <button class="close-btn" data-close="cartModal">✕</button>
+        <button class="close-btn" type="button" data-close="cartModal">✕</button>
       </div>
       <div id="cartItems"></div>
       <div style="margin:14px 0;font-weight:800;display:flex;justify-content:space-between;">
@@ -504,7 +483,7 @@
         <label>الاسم أو ملاحظة الطلب (اختياري)</label>
         <input id="orderNote" type="text" placeholder="مثال: التوصيل في مكة / ملاحظة على اللون" />
       </div>
-      <button class="primary-btn" id="checkoutBtn">إتمام الطلب عبر الواتساب</button>
+      <button class="primary-btn" id="checkoutBtn" type="button">إتمام الطلب عبر الواتساب</button>
     </div>
   </div>
 
@@ -513,12 +492,12 @@
     <div class="sheet">
       <div class="sheet-head">
         <h2 id="previewTitle">تفاصيل المنتج</h2>
-        <button class="close-btn" data-close="previewModal">✕</button>
+        <button class="close-btn" type="button" data-close="previewModal">✕</button>
       </div>
-      <img id="previewImg" class="preview-img" src="" alt="" />
+      <img id="previewImg" class="preview-img" src="./1798830225940.jpg" alt="" />
       <p id="previewDesc" style="color:var(--muted);margin:0 0 10px;"></p>
       <div id="previewPrice" class="card-price" style="font-size:1.2rem;margin-bottom:12px;"></div>
-      <button class="primary-btn" id="previewAddBtn">أضف إلى السلة</button>
+      <button class="primary-btn" id="previewAddBtn" type="button">أضف إلى السلة</button>
     </div>
   </div>
 
@@ -527,7 +506,7 @@
     <div class="sheet">
       <div class="sheet-head">
         <h2>لوحة إدارة المنتجات</h2>
-        <button class="close-btn" data-close="adminModal">✕</button>
+        <button class="close-btn" type="button" data-close="adminModal">✕</button>
       </div>
 
       <div id="adminLoginBox">
@@ -535,7 +514,7 @@
           <label>كلمة سر الإدارة</label>
           <input id="adminPassInput" type="password" placeholder="أدخل كلمة السر" />
         </div>
-        <button class="primary-btn" id="adminLoginBtn">دخول</button>
+        <button class="primary-btn" id="adminLoginBtn" type="button">دخول</button>
       </div>
 
       <div id="adminPanelBox" style="display:none;">
@@ -564,8 +543,8 @@
           <input id="prodImageFile" type="file" accept="image/*" />
         </div>
         <div style="display:flex;gap:8px;margin-bottom:16px;">
-          <button class="primary-btn" id="saveProductBtn">حفظ المنتج</button>
-          <button class="close-btn" id="cancelEditBtn" style="width:auto;padding:0 12px;display:none;">إلغاء</button>
+          <button class="primary-btn" id="saveProductBtn" type="button">حفظ المنتج</button>
+          <button class="close-btn" id="cancelEditBtn" type="button" style="width:auto;padding:0 12px;display:none;">إلغاء</button>
         </div>
 
         <h3 style="margin:0 0 8px;font-size:0.95rem;">المنتجات الحالية</h3>
@@ -577,325 +556,390 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzWrWDpv58vDVl7-8NeWaRRlxqMpP2CPFXFAqaB6S3LctK5JFnBeNGUyFFe7tQk6Ii8Jw/exec';
-    const DEFAULT_WHATSAPP = '966535227017';
+    (function () {
+      const API_URL = 'https://script.google.com/macros/s/AKfycbzWrWDpv58vDVl7-8NeWaRRlxqMpP2CPFXFAqaB6S3LctK5JFnBeNGUyFFe7tQk6Ii8Jw/exec';
+      const DEFAULT_WHATSAPP = '966535227017';
+      const FALLBACK_IMG = './1798830225940.jpg';
 
-    let products = [];
-    let whatsappNumber = DEFAULT_WHATSAPP;
-    let cart = JSON.parse(localStorage.getItem('kh_cart') || '[]');
-    let activeCategory = 'all';
-    let adminPassword = '';
-    let editingId = null;
-    let deferredPrompt = null;
+      let products = [];
+      let whatsappNumber = DEFAULT_WHATSAPP;
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem('kh_cart') || '[]'); } catch (_) {}
+      let activeCategory = 'all';
+      let adminPassword = '';
+      let editingId = null;
+      let deferredPrompt = null;
 
-    const catLabels = { stickers: 'استيكرات', pens: 'أقلام', sets: 'أطقم' };
+      const catLabels = { stickers: 'استيكرات', pens: 'أقلام', sets: 'أطقم' };
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.style.display = 'none', 2400);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll('.modal').forEach(modal => {
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-    });
-
-    // Theme
-    const themeBtn = document.getElementById('themeBtn');
-    const savedTheme = localStorage.getItem('kh_theme') || 'dark';
-    document.documentElement.dataset.theme = savedTheme;
-    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-    themeBtn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('kh_theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
-    // PWA Install
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('installBtn').style.display = 'inline-block';
-    });
-    document.getElementById('installBtn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById('installBtn').style.display = 'none';
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    // Load Products
-    async function loadProducts() {
-      try {
-        const res = await fetch(`${API_URL}?action=list`);
-        const data = await res.json();
-        if (data.success) {
-          products = data.products || [];
-          if (data.whatsapp) whatsappNumber = data.whatsapp;
-          renderProducts();
-          renderAdminList();
-        } else {
-          throw new Error(data.error || 'تعذر جلب المنتجات');
-        }
-      } catch (err) {
-        document.getElementById('productsGrid').innerHTML =
-          `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">تعذر تحميل المنتجات حالياً. تأكد من نشر Apps Script بصلاحية Anyone.</p>`;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
       }
-    }
 
-    function renderProducts() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const catOk = activeCategory === 'all' || p.category === activeCategory;
-        const qOk = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-        return catOk && qOk;
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
 
-      const grid = document.getElementById('productsGrid');
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد منتجات مطابقة.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="card">
-          <div class="card-img-wrap" onclick="openPreview('${p.id}')">
-            <img src="${p.imageUrl || './icons/icon-192.png'}" onerror="this.src='./icons/icon-192.png'" alt="${p.name}" loading="lazy" />
-            <span class="badge">${catLabels[p.category] || p.category}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${p.name}</div>
-            <div class="card-price">${p.price} ر.س</div>
-            <button class="add-btn" onclick="addToCart('${p.id}')">أضف للسلة</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    window.openPreview = (id) => {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('previewTitle').textContent = p.name;
-      document.getElementById('previewImg').src = p.imageUrl || './icons/icon-192.png';
-      document.getElementById('previewDesc').textContent = p.description || 'بدون وصف إضافي';
-      document.getElementById('previewPrice').textContent = `${p.price} ر.س`;
-      document.getElementById('previewAddBtn').onclick = () => { addToCart(p.id); closeModal('previewModal'); };
-      openModal('previewModal');
-    };
-
-    // Cart
-    function saveCart() {
-      localStorage.setItem('kh_cart', JSON.stringify(cart));
-      updateCartUI();
-    }
-
-    window.addToCart = (id) => {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const item = cart.find(x => x.id === id);
-      if (item) item.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
-      saveCart();
-      showToast('تمت الإضافة إلى السلة');
-    };
-
-    window.changeQty = (id, delta) => {
-      const item = cart.find(x => x.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
-      saveCart();
-    };
-
-    function updateCartUI() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartTotal').textContent = total;
-      document.getElementById('cartModalTotal').textContent = total;
-
-      const box = document.getElementById('cartItems');
-      if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted);text-align:center;">السلة فارغة</p>`;
-        return;
-      }
-      box.innerHTML = cart.map(i => `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight:700;">${i.name}</div>
-            <div style="font-size:0.82rem;color:var(--muted);">${i.price} ر.س</div>
-          </div>
-          <div class="qty-controls">
-            <button onclick="changeQty('${i.id}', -1)">-</button>
-            <span>${i.qty}</span>
-            <button onclick="changeQty('${i.id}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('cartBar').addEventListener('click', () => { updateCartUI(); openModal('cartModal'); });
-
-    document.getElementById('checkoutBtn').addEventListener('click', () => {
-      if (!cart.length) return showToast('السلة فارغة');
-      const note = document.getElementById('orderNote').value.trim();
-      const lines = cart.map(i => `• ${i.name} × ${i.qty} = ${i.qty * i.price} ر.س`);
-      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      let msg = `مرحباً K&H Stickers، أود طلب:\n${lines.join('\n')}\nالإجمالي: ${total} ر.س`;
-      if (note) msg += `\nملاحظة: ${note}`;
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    // Filters
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
-    document.getElementById('categoryTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.tab');
-      if (!btn) return;
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      activeCategory = btn.dataset.cat;
-      renderProducts();
-    });
-
-    // Admin
-    document.getElementById('adminOpenBtn').addEventListener('click', () => openModal('adminModal'));
-
-    document.getElementById('adminLoginBtn').addEventListener('click', async () => {
-      const pass = document.getElementById('adminPassInput').value.trim();
-      if (!pass) return showToast('أدخل كلمة السر');
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'auth', password: pass })
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
         });
-        const data = await res.json();
-        if (data.success && data.authorized) {
-          adminPassword = pass;
-          document.getElementById('adminLoginBox').style.display = 'none';
-          document.getElementById('adminPanelBox').style.display = 'block';
-          renderAdminList();
-          showToast('تم تسجيل الدخول');
-        } else {
-          showToast(data.error || 'كلمة السر غير صحيحة');
-        }
-      } catch {
-        showToast('تعذر التحقق من كلمة السر');
-      }
-    });
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
       });
-    }
 
-    document.getElementById('saveProductBtn').addEventListener('click', async () => {
-      const name = document.getElementById('prodName').value.trim();
-      const price = Number(document.getElementById('prodPrice').value || 0);
-      const category = document.getElementById('prodCategory').value;
-      const description = document.getElementById('prodDesc').value.trim();
-      const file = document.getElementById('prodImageFile').files[0];
+      // Theme
+      const themeBtn = document.getElementById('themeBtn');
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('kh_theme') || 'dark'; } catch (_) {}
+      document.documentElement.dataset.theme = savedTheme;
+      if (themeBtn) {
+        themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        themeBtn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('kh_theme', next); } catch (_) {}
+          themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+      }
 
-      if (!name) return showToast('أدخل اسم المنتج');
+      // PWA Install
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const installBtn = document.getElementById('installBtn');
+        if (installBtn) installBtn.style.display = 'inline-block';
+      });
 
-      const payload = {
-        action: editingId ? 'update' : 'add',
-        id: editingId || undefined,
-        password: adminPassword,
-        name, price, category, description
+      const installBtn = document.getElementById('installBtn');
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      async function loadProducts() {
+        const grid = document.getElementById('productsGrid');
+        try {
+          const res = await fetch(`${API_URL}?action=list`, { cache: 'no-store' });
+          const data = await res.json();
+          if (data && data.success) {
+            products = Array.isArray(data.products) ? data.products : [];
+            if (data.whatsapp) whatsappNumber = data.whatsapp;
+            renderProducts();
+            renderAdminList();
+            return;
+          }
+          throw new Error((data && data.error) || 'تعذر جلب المنتجات');
+        } catch (_) {
+          if (grid) {
+            grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">تعذر تحميل المنتجات حالياً. يمكنك فتح لوحة الإدارة ⚙️ لإضافة أول منتج.</p>`;
+          }
+        }
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const searchInput = document.getElementById('searchInput');
+        if (!grid) return;
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const filtered = products.filter(p => {
+          const catOk = activeCategory === 'all' || p.category === activeCategory;
+          const qOk = !q || String(p.name || '').toLowerCase().includes(q) || String(p.description || '').toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">لا توجد منتجات مطابقة.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(p => `
+          <article class="card">
+            <div class="card-img-wrap" onclick="openPreview('${p.id}')">
+              <img src="${p.imageUrl || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" loading="lazy" />
+              <span class="badge">${catLabels[p.category] || p.category}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-price">${p.price} ر.س</div>
+              <button class="add-btn" type="button" onclick="addToCart('${p.id}')">أضف للسلة</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      window.openPreview = (id) => {
+        const p = products.find(x => String(x.id) === String(id));
+        if (!p) return;
+        document.getElementById('previewTitle').textContent = p.name;
+        document.getElementById('previewImg').src = p.imageUrl || FALLBACK_IMG;
+        document.getElementById('previewDesc').textContent = p.description || 'بدون وصف إضافي';
+        document.getElementById('previewPrice').textContent = `${p.price} ر.س`;
+        document.getElementById('previewAddBtn').onclick = () => { addToCart(p.id); closeModal('previewModal'); };
+        openModal('previewModal');
       };
 
-      if (file) {
-        payload.imageBase64 = await fileToBase64(file);
-        payload.imageName = file.name;
-        payload.mimeType = file.type || 'image/jpeg';
+      function saveCart() {
+        try { localStorage.setItem('kh_cart', JSON.stringify(cart)); } catch (_) {}
+        updateCartUI();
       }
 
-      const btn = document.getElementById('saveProductBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري الحفظ...';
+      window.addToCart = (id) => {
+        const p = products.find(x => String(x.id) === String(id));
+        if (!p) return;
+        const item = cart.find(x => String(x.id) === String(id));
+        if (item) item.qty += 1;
+        else cart.push({ id: p.id, name: p.name, price: Number(p.price) || 0, qty: 1 });
+        saveCart();
+        showToast('تمت الإضافة إلى السلة');
+      };
 
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const data = await res.json();
-        if (data.success) {
-          resetAdminForm();
-          await loadProducts();
-          showToast('تم حفظ المنتج بنجاح');
-        } else {
-          showToast(data.error || 'فشل الحفظ');
+      window.changeQty = (id, delta) => {
+        const item = cart.find(x => String(x.id) === String(id));
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(x => String(x.id) !== String(id));
+        saveCart();
+      };
+
+      function updateCartUI() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('cartCount', count);
+        setTxt('cartTotal', total);
+        setTxt('cartModalTotal', total);
+
+        const box = document.getElementById('cartItems');
+        if (!box) return;
+        if (!cart.length) {
+          box.innerHTML = `<p style="color:var(--muted);text-align:center;">السلة فارغة</p>`;
+          return;
         }
-      } catch {
-        showToast('حدث خطأ أثناء الحفظ');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'حفظ المنتج';
+        box.innerHTML = cart.map(i => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;">${i.name}</div>
+              <div style="font-size:0.82rem;color:var(--muted);">${i.price} ر.س</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" onclick="changeQty('${i.id}', -1)">-</button>
+              <span>${i.qty}</span>
+              <button type="button" onclick="changeQty('${i.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join('');
       }
-    });
 
-    function resetAdminForm() {
-      editingId = null;
-      document.getElementById('prodName').value = '';
-      document.getElementById('prodPrice').value = '';
-      document.getElementById('prodCategory').value = 'stickers';
-      document.getElementById('prodDesc').value = '';
-      document.getElementById('prodImageFile').value = '';
-      document.getElementById('cancelEditBtn').style.display = 'none';
-    }
+      const cartBar = document.getElementById('cartBar');
+      if (cartBar) cartBar.addEventListener('click', () => { updateCartUI(); openModal('cartModal'); });
 
-    document.getElementById('cancelEditBtn').addEventListener('click', resetAdminForm);
-
-    window.startEditProduct = (id) => {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      editingId = p.id;
-      document.getElementById('prodName').value = p.name;
-      document.getElementById('prodPrice').value = p.price;
-      document.getElementById('prodCategory').value = p.category || 'stickers';
-      document.getElementById('prodDesc').value = p.description || '';
-      document.getElementById('cancelEditBtn').style.display = 'inline-block';
-    };
-
-    window.deleteProduct = async (id) => {
-      if (!confirm('حذف هذا المنتج؟')) return;
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'delete', id, password: adminPassword })
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+          if (!cart.length) return showToast('السلة فارغة');
+          const note = (document.getElementById('orderNote')?.value || '').trim();
+          const lines = cart.map(i => `• ${i.name} × ${i.qty} = ${i.qty * i.price} ر.س`);
+          const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+          let msg = `مرحباً K&H Stickers، أود طلب:\n${lines.join('\n')}\nالإجمالي: ${total} ر.س`;
+          if (note) msg += `\nملاحظة: ${note}`;
+          window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
         });
-        const data = await res.json();
-        if (data.success) {
-          await loadProducts();
-          showToast('تم الحذف');
-        } else {
-          showToast(data.error || 'تعذر الحذف');
-        }
-      } catch {
-        showToast('حدث خطأ أثناء الحذف');
       }
-    };
 
-    function renderAdminList() {
-      const box = document.getElementById('adminProductsList');
-      if (!products.length) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:0.85rem;">لا توجد منتجات بعد.</p>`;
-        return;
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.addEventListener('input', renderProducts);
+
+      const categoryTabs = document.getElementById('categoryTabs');
+      if (categoryTabs) {
+        categoryTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.tab');
+          if (!btn) return;
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.dataset.cat;
+          renderProducts();
+        });
       }
-      box.innerHTML
+
+      const adminOpenBtn = document.getElementById('adminOpenBtn');
+      if (adminOpenBtn) adminOpenBtn.addEventListener('click', () => openModal('adminModal'));
+
+      const adminLoginBtn = document.getElementById('adminLoginBtn');
+      if (adminLoginBtn) {
+        adminLoginBtn.addEventListener('click', async () => {
+          const pass = (document.getElementById('adminPassInput')?.value || '').trim();
+          if (!pass) return showToast('أدخل كلمة السر');
+          try {
+            const res = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'auth', password: pass })
+            });
+            const data = await res.json();
+            if (data.success && data.authorized) {
+              adminPassword = pass;
+              document.getElementById('adminLoginBox').style.display = 'none';
+              document.getElementById('adminPanelBox').style.display = 'block';
+              renderAdminList();
+              showToast('تم تسجيل الدخول');
+            } else {
+              showToast(data.error || 'كلمة السر غير صحيحة');
+            }
+          } catch (_) {
+            showToast('تعذر التحقق من كلمة السر');
+          }
+        });
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+
+      const saveProductBtn = document.getElementById('saveProductBtn');
+      if (saveProductBtn) {
+        saveProductBtn.addEventListener('click', async () => {
+          const name = (document.getElementById('prodName')?.value || '').trim();
+          const price = Number(document.getElementById('prodPrice')?.value || 0);
+          const category = document.getElementById('prodCategory')?.value || 'stickers';
+          const description = (document.getElementById('prodDesc')?.value || '').trim();
+          const file = document.getElementById('prodImageFile')?.files?.[0];
+          if (!name) return showToast('أدخل اسم المنتج');
+
+          const payload = {
+            action: editingId ? 'update' : 'add',
+            id: editingId || undefined,
+            password: adminPassword,
+            name, price, category, description
+          };
+          if (file) {
+            payload.imageBase64 = await fileToBase64(file);
+            payload.imageName = file.name;
+            payload.mimeType = file.type || 'image/jpeg';
+          }
+
+          saveProductBtn.disabled = true;
+          saveProductBtn.textContent = 'جاري الحفظ...';
+          try {
+            const res = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+              resetAdminForm();
+              await loadProducts();
+              showToast('تم حفظ المنتج بنجاح');
+            } else {
+              showToast(data.error || 'فشل الحفظ');
+            }
+          } catch (_) {
+            showToast('حدث خطأ أثناء الحفظ');
+          } finally {
+            saveProductBtn.disabled = false;
+            saveProductBtn.textContent = 'حفظ المنتج';
+          }
+        });
+      }
+
+      function resetAdminForm() {
+        editingId = null;
+        ['prodName', 'prodPrice', 'prodDesc', 'prodImageFile'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        const cat = document.getElementById('prodCategory');
+        if (cat) cat.value = 'stickers';
+        const cancel = document.getElementById('cancelEditBtn');
+        if (cancel) cancel.style.display = 'none';
+      }
+
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', resetAdminForm);
+
+      window.startEditProduct = (id) => {
+        const p = products.find(x => String(x.id) === String(id));
+        if (!p) return;
+        editingId = p.id;
+        document.getElementById('prodName').value = p.name;
+        document.getElementById('prodPrice').value = p.price;
+        document.getElementById('prodCategory').value = p.category || 'stickers';
+        document.getElementById('prodDesc').value = p.description || '';
+        document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      };
+
+      window.deleteProduct = async (id) => {
+        if (!confirm('حذف هذا المنتج؟')) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', id, password: adminPassword })
+          });
+          const data = await res.json();
+          if (data.success) {
+            await loadProducts();
+            showToast('تم الحذف');
+          } else {
+            showToast(data.error || 'تعذر الحذف');
+          }
+        } catch (_) {
+          showToast('حدث خطأ أثناء الحذف');
+        }
+      };
+
+      function renderAdminList() {
+        const box = document.getElementById('adminProductsList');
+        if (!box) return;
+        if (!products.length) {
+          box.innerHTML = `<p style="color:var(--muted);font-size:0.85rem;">لا توجد منتجات بعد.</p>`;
+          return;
+        }
+        box.innerHTML = products.map(p => `
+          <div class="admin-item">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">${p.name}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">${p.price} ر.س — ${catLabels[p.category] || p.category}</div>
+            </div>
+            <div class="admin-actions">
+              <button class="btn-sm btn-edit" type="button" onclick="startEditProduct('${p.id}')">تعديل</button>
+              <button class="btn-sm btn-del" type="button" onclick="deleteProduct('${p.id}')">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      updateCartUI();
+      loadProducts();
+    })();
+  </script>
+</body>
+</html>
