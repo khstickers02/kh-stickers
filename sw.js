@@ -1,7 +1,7 @@
-const CACHE_NAME = 'kh-stickers-v4';
+const CACHE_NAME = 'khsticker-pwa-v6';
 const CORE_ASSETS = [
   './manifest.json',
-  './1798830225940.jpg'
+  './167046.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -14,9 +14,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -24,11 +22,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  const url = req.url;
-
-  if (req.method !== 'GET' || url.includes('script.google.com')) {
-    return;
-  }
+  if (req.method !== 'GET' || req.url.includes('script.google.com')) return;
 
   event.respondWith(
     fetch(req)
