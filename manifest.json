@@ -1,24 +1,24 @@
 {
-  "name": "K&H Stickers — متجر استيكرات وأقلام الحناء",
-  "short_name": "K&H Stickers",
+  "name": "KhSticker — متجر استيكرات وأقلام الحناء",
+  "short_name": "KhSticker",
   "description": "تصاميم حناء جاهزة وأقلام دقيقة — طلب مباشر عبر الواتساب",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "portrait-primary",
   "background_color": "#0B0F1A",
   "theme_color": "#6B8CFF",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
     {
-      "src": "./1798830225940.jpg",
+      "src": "./167046.jpg",
       "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./1798830225940.jpg",
+      "src": "./167046.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any maskable"
