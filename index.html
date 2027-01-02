@@ -66,12 +66,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand img {
       width: 44px;
       height: 44px;
@@ -90,16 +85,8 @@
       line-height: 1.15;
     }
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       width: 40px;
@@ -136,15 +123,6 @@
       border: 1px solid var(--border);
       position: relative;
       overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--grad-brand);
-      opacity: 0.12;
-      pointer-events: none;
     }
 
     .hero h1 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; }
@@ -467,7 +445,6 @@
     <span>الإجمالي: <span id="cartTotal">0</span> ر.س</span>
   </div>
 
-  <!-- Cart Modal -->
   <div class="modal" id="cartModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -487,7 +464,6 @@
     </div>
   </div>
 
-  <!-- Product Preview Modal -->
   <div class="modal" id="previewModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -501,7 +477,6 @@
     </div>
   </div>
 
-  <!-- Admin Modal -->
   <div class="modal" id="adminModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -578,7 +553,7 @@
         el.textContent = msg;
         el.style.display = 'block';
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
       }
 
       function openModal(id) {
@@ -601,7 +576,6 @@
         });
       });
 
-      // Theme
       const themeBtn = document.getElementById('themeBtn');
       let savedTheme = 'dark';
       try { savedTheme = localStorage.getItem('kh_theme') || 'dark'; } catch (_) {}
@@ -616,7 +590,6 @@
         });
       }
 
-      // PWA Install
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -652,9 +625,9 @@
             return;
           }
           throw new Error((data && data.error) || 'تعذر جلب المنتجات');
-        } catch (_) {
+        } catch (err) {
           if (grid) {
-            grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">تعذر تحميل المنتجات حالياً. يمكنك فتح لوحة الإدارة ⚙️ لإضافة أول منتج.</p>`;
+            grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);">تعذر تحميل المنتجات حالياً. افتح لوحة الإدارة ⚙️ لإضافة أول منتج.</p>`;
           }
         }
       }
@@ -663,6 +636,7 @@
         const grid = document.getElementById('productsGrid');
         const searchInput = document.getElementById('searchInput');
         if (!grid) return;
+
         const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
         const filtered = products.filter(p => {
           const catOk = activeCategory === 'all' || p.category === activeCategory;
@@ -837,7 +811,10 @@
             action: editingId ? 'update' : 'add',
             id: editingId || undefined,
             password: adminPassword,
-            name, price, category, description
+            name: name,
+            price: price,
+            category: category,
+            description: description
           };
           if (file) {
             payload.imageBase64 = await fileToBase64(file);
@@ -902,7 +879,7 @@
           const res = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'delete', id, password: adminPassword })
+            body: JSON.stringify({ action: 'delete', id: id, password: adminPassword })
           });
           const data = await res.json();
           if (data.success) {
