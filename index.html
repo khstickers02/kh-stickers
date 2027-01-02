@@ -6,9 +6,11 @@
   <title>KhSticker — متجر استيكرات وأقلام الحناء</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#6B8CFF" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KhSticker" />
+  <link rel="icon" href="./167046.jpg" />
   <link rel="apple-touch-icon" href="./167046.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,10 +88,12 @@
       color: var(--text); cursor: pointer; display: grid; place-items: center;
     }
     .install-btn {
-      display: none; border: 0; border-radius: 12px; height: 40px; padding: 0 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 0; border-radius: 12px; height: 40px; padding: 0 12px;
       font-family: inherit; font-weight: 800; font-size: 0.78rem; color: #fff;
       background: var(--grad-brand); cursor: pointer;
     }
+    .install-btn.hidden { display: none; }
 
     .container { max-width: 1120px; margin: 0 auto; }
 
@@ -233,7 +237,6 @@
       width: 36px; height: 36px; border-radius: 12px; cursor: pointer; display: grid; place-items: center;
     }
 
-    /* Swipeable Gallery in Detail Modal */
     .carousel { position: relative; border-radius: 22px; background: var(--grad-soft); overflow: hidden; margin-bottom: 12px; touch-action: pan-y; }
     .carousel-track { display: flex; transition: transform 0.28s ease; }
     .carousel-slide { min-width: 100%; display: flex; justify-content: center; align-items: center; padding: 12px; }
@@ -242,7 +245,6 @@
     .c-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: var(--muted); opacity: 0.4; cursor: pointer; padding: 0; }
     .c-dot.active { width: 20px; opacity: 1; background: #00E5FF; }
 
-    /* Fullscreen Lightbox */
     .lightbox {
       position: fixed; inset: 0; z-index: 95; background: rgba(4,7,14,0.96);
       display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
@@ -319,7 +321,7 @@
       <span class="brand-name" id="topBrandName">KhSticker</span>
     </div>
     <div class="top-actions">
-      <button id="installBtn" class="install-btn" type="button">تثبيت التطبيق</button>
+      <button id="installBtn" class="install-btn hidden" type="button">تثبيت</button>
       <button id="themeBtn" class="icon-btn" type="button" title="الوضع الليلي/النهاري"></button>
       <button id="adminOpenBtn" class="icon-btn" type="button" title="لوحة الإدارة"></button>
     </div>
@@ -379,7 +381,6 @@
     </main>
   </div>
 
-  <!-- Floating Bottom Dock -->
   <div class="dock-wrap">
     <nav class="dock" aria-label="التنقل السفلي">
       <button class="dock-btn active" id="dockHome" type="button" title="الرئيسية"></button>
@@ -395,7 +396,6 @@
     </nav>
   </div>
 
-  <!-- Product Detail Modal (no color/size selectors; swipeable multi-image sets) -->
   <div class="modal" id="detailModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -418,7 +418,6 @@
     </div>
   </div>
 
-  <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox">
     <div class="lightbox-bar">
       <span id="lightboxCounter" style="color:#fff;font-weight:800;">1 / 1</span>
@@ -427,7 +426,6 @@
     <img id="lightboxImg" src="./167046.jpg" alt="عرض كامل" />
   </div>
 
-  <!-- Cart Modal -->
   <div class="modal" id="cartModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -447,7 +445,6 @@
     </div>
   </div>
 
-  <!-- Admin Modal -->
   <div class="modal" id="adminModal">
     <div class="sheet">
       <div class="sheet-head">
@@ -497,7 +494,6 @@
             <label>الوصف</label>
             <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للمنتج أو محتويات الطقم"></textarea>
           </div>
-
           <div class="grid-2">
             <div class="field">
               <label>الحد الأقصى لعرض الصورة (px)</label>
@@ -508,18 +504,15 @@
               <input id="imgQuality" type="number" value="0.82" min="0.4" max="1" step="0.02" />
             </div>
           </div>
-
           <div class="field">
             <label>رفع صورة أو عدة صور معاً (للأطقم)</label>
             <input id="prodImagesFiles" type="file" accept="image/*" multiple />
             <div class="preview-strip" id="existingImagesPreview"></div>
           </div>
-
           <div style="display:flex;gap:8px;margin-bottom:16px;">
             <button class="primary-btn" id="saveProductBtn" type="button">حفظ المنتج</button>
             <button class="close-btn" id="cancelEditBtn" type="button" style="width:auto;padding:0 12px;display:none;">إلغاء</button>
           </div>
-
           <h3 style="margin:0 0 8px;font-size:0.95rem;">المنتجات الحالية</h3>
           <div id="adminProductsList"></div>
         </div>
@@ -543,7 +536,7 @@
           </div>
           <div class="field">
             <label>قالب رسالة واتساب (اختياري — المتغيرات: {items} {total} {note})</label>
-            <textarea id="cfgWaTemplate" rows="4" placeholder="مرحباً KhSticker، أود طلب:&#10;{items}&#10;الإجمالي: {total} ر.س"></textarea>
+            <textarea id="cfgWaTemplate" rows="4"></textarea>
           </div>
           <button class="primary-btn" id="saveSettingsBtn" type="button">حفظ إعدادات المتجر</button>
         </div>
@@ -562,11 +555,10 @@
     </div>
   </div>
 
-  <!-- iOS Install Guide Modal -->
   <div class="modal" id="iosInstallModal">
     <div class="sheet">
       <div class="sheet-head">
-        <h2>تثبيت KhSticker على iPhone / iPad</h2>
+        <h2>تثبيت KhSticker على الشاشة الرئيسية</h2>
         <button class="close-btn" type="button" data-close="iosInstallModal" id="closeIosBtn"></button>
       </div>
       <p style="color:var(--muted);line-height:1.7;margin:0;">
@@ -605,7 +597,6 @@
         star: '<svg class="svg-ico" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.6 5.8 21l1.2-7-5-4.8 7.1-.9L12 2z"/></svg>'
       };
 
-      // Inject SVG icons
       document.getElementById('adminOpenBtn').innerHTML = SVG.gear;
       document.getElementById('dockHome').innerHTML = SVG.home;
       document.getElementById('dockSearch').innerHTML = SVG.search;
@@ -669,7 +660,6 @@
         m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
       });
 
-      // Theme
       const themeBtn = document.getElementById('themeBtn');
       let savedTheme = 'dark';
       try { savedTheme = localStorage.getItem('kh_theme') || 'dark'; } catch (_) {}
@@ -682,32 +672,54 @@
         themeBtn.innerHTML = next === 'dark' ? SVG.sun : SVG.moon;
       });
 
-      // PWA Install (Android / Desktop + iOS guide)
+      // PWA Install flow
       const installBtn = document.getElementById('installBtn');
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      if (!isStandalone && isIos) installBtn.style.display = 'inline-block';
+
+      function syncInstallVisibility() {
+        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+          installBtn.classList.add('hidden');
+          return;
+        }
+        if (deferredPrompt || isIos) installBtn.classList.remove('hidden');
+      }
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        if (!isStandalone) installBtn.style.display = 'inline-block';
+        syncInstallVisibility();
       });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        installBtn.classList.add('hidden');
+        showToast('تم تثبيت KhSticker على الشاشة الرئيسية');
+      });
+
       installBtn.addEventListener('click', async () => {
         if (deferredPrompt) {
           deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
+          const choice = await deferredPrompt.userChoice;
           deferredPrompt = null;
-          installBtn.style.display = 'none';
+          if (choice && choice.outcome === 'accepted') installBtn.classList.add('hidden');
           return;
         }
-        if (isIos) openModal('iosInstallModal');
+        if (isIos) {
+          openModal('iosInstallModal');
+          return;
+        }
+        showToast('افتح قائمة المتصفح واختر «تثبيت التطبيق»');
       });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+      syncInstallVisibility();
+
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
       }
 
-      // Hero slider
       document.querySelectorAll('#heroDots .dot').forEach(dot => {
         dot.addEventListener('click', () => {
           const idx = Number(dot.dataset.slide || 0);
@@ -722,7 +734,6 @@
         document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
       });
 
-      // Categories
       document.querySelectorAll('#categoryRow .cat-item').forEach(btn => {
         btn.addEventListener('click', () => {
           onlyFavorites = false;
@@ -742,7 +753,6 @@
         renderProducts();
       });
 
-      // Dock navigation
       document.getElementById('dockHome').addEventListener('click', () => {
         onlyFavorites = false;
         activeCategory = 'all';
@@ -766,7 +776,6 @@
       document.getElementById('dockAdmin').addEventListener('click', openAdmin);
       document.getElementById('searchInput').addEventListener('input', renderProducts);
 
-      // Load products & settings
       async function loadProducts() {
         try {
           const res = await fetch(`${API_URL}?action=list`, { cache: 'no-store' });
@@ -858,7 +867,6 @@
         }).join('');
       }
 
-      // Swipeable detail carousel + full-screen lightbox
       function setCarouselIndex(idx) {
         if (!selectedProduct) return;
         const imgs = Array.isArray(selectedProduct.images) && selectedProduct.images.length ? selectedProduct.images : [selectedProduct.imageUrl || FALLBACK_IMG];
@@ -991,7 +999,6 @@
         window.open(`https://wa.me/${storeCfg.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
       });
 
-      // Password show/hide toggles
       function bindPasswordToggle(btnId, inputId) {
         const btn = document.getElementById(btnId);
         const input = document.getElementById(inputId);
@@ -1006,7 +1013,6 @@
       bindPasswordToggle('toggleAdminPassBtn', 'adminPassInput');
       bindPasswordToggle('toggleNewPassBtn', 'newAdminPassInput');
 
-      // Admin tabs
       document.querySelectorAll('.tabs-bar .tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tabs-bar .tab-btn').forEach(b => b.classList.remove('active'));
@@ -1017,7 +1023,6 @@
         });
       });
 
-      // Admin login
       document.getElementById('adminLoginBtn').addEventListener('click', async () => {
         const pass = (document.getElementById('adminPassInput')?.value || '').trim();
         if (!pass) return showToast('أدخل كلمة السر');
@@ -1042,7 +1047,6 @@
         }
       });
 
-      // Image compression before upload
       function compressImageFile(file, maxWidth, quality) {
         return new Promise((resolve, reject) => {
           const img = new Image();
@@ -1088,9 +1092,7 @@
         if (!name) return showToast('أدخل اسم المنتج');
 
         const compressedImages = [];
-        for (const f of files) {
-          compressedImages.push(await compressImageFile(f, maxWidth, quality));
-        }
+        for (const f of files) compressedImages.push(await compressImageFile(f, maxWidth, quality));
 
         const payload = {
           action: editingId ? 'update' : 'add',
