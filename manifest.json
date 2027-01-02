@@ -2,9 +2,11 @@
   "name": "KhSticker — متجر استيكرات وأقلام الحناء",
   "short_name": "KhSticker",
   "description": "تصاميم حناء جاهزة وأقلام دقيقة — طلب مباشر عبر الواتساب",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#0B0F1A",
   "theme_color": "#6B8CFF",
@@ -21,7 +23,7 @@
       "src": "./167046.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
